@@ -24,3 +24,10 @@ Los datos se guardan en memoria.
 El pedido está incompleto a propósito: descubrí qué falta decidir.
 
 Probar a mano: `npm run dev` (puerto 3000)
+
+## Qué se agregó
+
+- `POST /partidos`: carga un resultado. Responde `201` con el partido y su `id`. Responde `400` si un equipo no existe, si local y visitante son el mismo, si los goles no son enteros mayores o iguales a 0, o si el partido ya fue cargado.
+- `GET /equipos/{id}/partidos`: lista los partidos del equipo (como local o visitante), ordenados por fecha. Responde `404` si el equipo no existe.
+
+Probar: `npm run dev`, después `curl.exe http://localhost:3000/equipos/river/partidos`.
